@@ -1,0 +1,38 @@
+apiVersion: apps/v1                        # Deployment ki API
+kind: Deployment                           # Resource type
+metadata:
+  name: mongodb                            # Deployment ka naam
+  namespace: mern-prod                     # Namespace
+spec:
+  replicas: 1                              # Aik hi pod chalega (DB ke liye 1 kafi hai)
+  selector:
+    matchLabels:
+      app: mongodb                         # Pods ko pehchanne ke liye label
+  template:
+    metadata:
+      labels:
+        app: mongodb                       # Pod par lagne wala label
+    spec:
+      containers:
+      - name: mongodb                      # Container ka naam
+        image: mongo:latest                # Docker Hub se mongo image
+        env:
+        - name: MONGO_INITDB_ROOT_USERNAME     # <--- YE WALI 4 LINES ADD KAREIN
+          valueFrom:
+            secretKeyRef:
+              name: mongo-secret
+              key: mongo-root-username
+        - name: MONGO_INITDB_ROOT_PASSWORD       # MongoDB ka default password variable
+          valueFrom:
+            secretKeyRef:
+              name: mongo-secret                 # Upar banaye gaye secret se password uthao
+              key: mongo-root-password           # Secret ke andar wali key
+        ports:
+        - containerPort: 27017                   # MongoDB ki default port
+        volumeMounts:
+        - name: mongo-storage                    # Volume ka naam jo nichay define hai
+          mountPath: /data/db                    # Pod ke andar ye jagah permanent hogi
+      volumes:
+      - name: mongo-storage                      # Volume define kar rahe hain
+        persistentVolumeClaim:
+          claimName: mongo-pvc                   # Isay PVC ke saath jor diya

@@ -1,0 +1,14 @@
+apiVersion: v1                           # API version
+kind: Service                            # Service type
+metadata:
+  name: frontend-service                 # Service naam
+  namespace: mern-prod                   # Namespace
+spec:
+  selector:
+    app: mern-frontend                   # Frontend pod ko target karo
+  ports:
+    - protocol: TCP                      # Protocol
+      port: 80                           # Service port
+      targetPort: 80                     # Pod port (Nginx)
+      nodePort: 30008                    # Browser mein app kholne ke liye port
+  type: NodePort                         # External access ke liye

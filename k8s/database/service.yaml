@@ -1,0 +1,13 @@
+apiVersion: v1                           # API version
+kind: Service                            # Service type
+metadata:
+  name: mongodb-service                  # Service ka naam (Backend isi naam se connect hoga)
+  namespace: mern-prod                   # Namespace
+spec:
+  selector:
+    app: mongodb                         # Is label wale pod par traffic bhejo
+  ports:
+    - protocol: TCP                      # Network protocol
+      port: 27017                        # Service ki port
+      targetPort: 27017                  # Pod ki port
+  type: ClusterIP                        # Sirf internal (cluster ke andar) access ke liye

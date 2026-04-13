@@ -1,0 +1,11 @@
+apiVersion: v1                       # API ka version
+kind: PersistentVolumeClaim          # Storage mangne ke liye resource
+metadata:
+  name: mongo-pvc                    # Is claim ka naam
+  namespace: mern-prod               # Namespace ka naam
+spec:
+  accessModes:
+    - ReadWriteOnce                  # Aik waqt mein aik hi node read/write kar sakay
+  resources:
+    requests:
+      storage: 1Gi                   # 1 GB ki space demand ki hai

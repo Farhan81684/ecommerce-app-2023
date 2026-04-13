@@ -1,0 +1,32 @@
+apiVersion: apps/v1                               # API version
+kind: Deployment                                  # Resource type
+metadata:
+  name: mern-backend                              # Backend ka naam
+  namespace: mern-prod                            # Namespace
+spec:
+  replicas: 2                                     # 2 pods chalenge taake load balance ho sake
+  selector:
+    matchLabels:
+      app: mern-backend                           # Selector label
+  template:
+    metadata:
+      labels:
+        app: mern-backend                         # Pod label
+    spec:
+      containers:
+      - name: backend                             # Container naam
+        image: farhanraju/mern-backend:v1         # Aapki backend image
+        imagePullPolicy: IfNotPresent             # <--- Ye line add karein 
+        command: ["node"]               # <--- Ye line add kareini 
+        args: ["index.js"]              # <--- Ye line add karein 
+        env:
+        - name: MONGO_URI
+          value: "mongodb://admin:password123@mongodb-service:27017/memories?authSource=admin"
+        - name: CONNECTION_URL
+          value: "mongodb://admin:password123@mongodb-service:27017/memories?authSource=admin"
+        - name: MONGODB_URL
+          value: "mongodb://admin:password123@mongodb-service:27017/memories?authSource=admin 
+        - name: PORT
+          value: "8800"  
+        ports:
+        - containerPort: 8800                     # Backend jis port par listen kar raha hai

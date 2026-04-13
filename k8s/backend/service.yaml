@@ -1,0 +1,14 @@
+apiVersion: v1                          # API version
+kind: Service                           # Service type
+metadata:
+  name: backend-service                 # Backend service ka naam
+  namespace: mern-prod                  # Namespace
+spec:
+  selector:
+    app: mern-backend                   # Backend pods ko target karo
+  ports:
+    - protocol: TCP                     # Protocol
+      port: 8800                        # Service port
+      targetPort: 8800                  # Pod port
+      nodePort: 30009                   # Bahar se access karne ke liye port (optional)
+  type: NodePort                        # Cluster ke bahar se access ke liye

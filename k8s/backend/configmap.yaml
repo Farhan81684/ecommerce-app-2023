@@ -1,0 +1,7 @@
+apiVersion: v1                                    # API version
+kind: ConfigMap                                   # Resource type
+metadata:
+  name: backend-config                            # ConfigMap ka naam
+  namespace: mern-prod                            # Namespace
+data:
+  MONGO_URL: "mongodb://mongodb-service:27017"    # Database ka connection string
