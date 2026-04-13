@@ -16,6 +16,6 @@ spec:
       containers:
       - name: frontend                                   # Container naam
         image: farhanraju/mern-frontend:latest             # Aapki optimized Nginx image
-        imagePullPolicy: IfNotPresent  # <--- Ye line add karein
+        imagePullPolicy: Always  # <--- Ye line add karein
         ports:
         - containerPort: 80                              # Nginx default port
