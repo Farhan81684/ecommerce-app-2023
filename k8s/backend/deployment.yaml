@@ -16,7 +16,7 @@ spec:
       containers:
       - name: backend                             # Container naam
         image: farhanraju/mern-backend:latest         # Aapki backend image
-        imagePullPolicy: IfNotPresent             # <--- Ye line add karein 
+        imagePullPolicy: Always             # <--- Ye line add karein 
         command: ["node"]               # <--- Ye line add kareini 
         args: ["index.js"]              # <--- Ye line add karein 
         env:
