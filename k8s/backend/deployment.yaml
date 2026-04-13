@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
       - name: backend                             # Container naam
-        image: farhanraju/mern-backend:v1         # Aapki backend image
+        image: farhanraju/mern-backend:latest         # Aapki backend image
         imagePullPolicy: IfNotPresent             # <--- Ye line add karein 
         command: ["node"]               # <--- Ye line add kareini 
         args: ["index.js"]              # <--- Ye line add karein 
@@ -25,7 +25,7 @@ spec:
         - name: CONNECTION_URL
           value: "mongodb://admin:password123@mongodb-service:27017/memories?authSource=admin"
         - name: MONGODB_URL
-          value: "mongodb://admin:password123@mongodb-service:27017/memories?authSource=admin 
+          value: "mongodb://admin:password123@mongodb-service:27017/memories?authSource=admin" 
         - name: PORT
           value: "8800"  
         ports:
